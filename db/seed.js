@@ -10,12 +10,8 @@ await seed();
 await db.end();
 console.log("🌱 Database seeded.");
 
-// Step 1: Create 20+ tracks, store them
-// Step 2: Create 10+ playlists, store them
-// Step 3: Create 15+ playlist_tracks using ids from steps 1 & 2
-
 async function seed() {
-  const playlists = []; //initial array to store playlist so the id is available to playlists_tracks
+  const playlists = []; // initial array to store playlist so the id is available to playlists_tracks
 
   for (let p = 0; p < 10; p++) {
     const playlist = await createPlaylist({
@@ -25,7 +21,7 @@ async function seed() {
     playlists.push(playlist);
   }
 
-  const tracks = []; //initial array to store tracks so the id is available to playlists_tracks
+  const tracks = []; // initial array to store tracks so the id is available to playlists_tracks
 
   for (let t = 0; t < 80; t++) {
     const track = await createTrack({
@@ -36,7 +32,7 @@ async function seed() {
   }
 
   const usedCombinations = new Set(); //creates an empty Set()
-  //Set() creates a data structure that only stores unique values
+  // Set() creates a data structure that only stores unique values
   let count = 0;
   while (count < 40) {
     const randomPlaylist =
